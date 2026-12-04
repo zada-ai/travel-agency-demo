@@ -1,0 +1,25 @@
+/* Outfit is loaded via a <link> in app.blade.php (preconnect + display=swap). */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    html {
+        font-family: 'Outfit', ui-sans-serif, system-ui, sans-serif;
+    }
+    body {
+        @apply bg-ink-50 text-ink-800 antialiased;
+    }
+}
+
+@layer components {
+    .btn-brand {
+        @apply inline-flex items-center justify-center rounded-lg bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-brand-700 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2;
+    }
+    .btn-accent {
+        @apply inline-flex items-center justify-center rounded-lg bg-accent-500 px-5 py-2.5 text-sm font-semibold text-ink-900 shadow-sm transition hover:bg-accent-600;
+    }
+    .card {
+        @apply rounded-2xl border border-ink-100 bg-white p-6 shadow-sm;
+    }
+}

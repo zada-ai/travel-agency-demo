@@ -1,0 +1,48 @@
+# Pass the Authorization header through to PHP.
+#
+# Production runs nginx -> Apache -> PHP-FPM via mod_proxy_fcgi, which withholds
+# the Authorization header from the FastCGI backend unless told otherwise. Without
+# this, Sanctum sees no bearer token and every authenticated request 401s, while
+# unauthenticated routes such as /api/login keep working — so the symptom looks
+# like a broken session rather than a server config problem.
+#
+# The mod_rewrite E=HTTP_AUTHORIZATION rule below is the older workaround and does
+# not survive this particular chain; SetEnvIf is kept as a fallback for hosts
+# without CGIPassAuth (Apache < 2.4.13).
+<IfModule mod_proxy_fcgi.c>
+    CGIPassAuth On
+</IfModule>
+
+<IfModule mod_setenvif.c>
+    SetEnvIf Authorization "(.*)" HTTP_AUTHORIZATION=$1
+</IfModule>
+
+# Never serve log files. The host's PHP writes an error_log into whichever
+# directory a script ran from, including this public one, and the rewrite rules
+# below serve any real file as-is — so https://api.flygasal.net/error_log was
+# readable by anyone (server paths, stack traces, request data).
+<FilesMatch "(^error_log$|\.log$)">
+    Require all denied
+</FilesMatch>
+
+<IfModule mod_rewrite.c>
+    <IfModule mod_negotiation.c>
+        Options -MultiViews -Indexes
+    </IfModule>
+
+    RewriteEngine On
+
+    # Handle Authorization Header
+    RewriteCond %{HTTP:Authorization} .
+    RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+
+    # Redirect Trailing Slashes If Not A Folder...
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_URI} (.+)/$
+    RewriteRule ^ %1 [L,R=301]
+
+    # Send Requests To Front Controller...
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteRule ^ index.php [L]
+</IfModule>

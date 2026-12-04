@@ -1,0 +1,47 @@
+# ---- Secrets & environment (NEVER commit) ----
+**/.env
+**/.env.backup
+**/.env.production
+**/auth.json
+**/*.pem
+**/id_rsa
+**/storage/*.key
+
+# ---- Dependencies & build artifacts ----
+**/vendor/
+**/node_modules/
+**/public/build/
+**/public/hot
+**/public/storage
+**/bootstrap/cache/*.php
+
+# ---- Laravel runtime / cache ----
+**/storage/framework/cache/*
+**/storage/framework/sessions/*
+**/storage/framework/views/*
+**/storage/logs/*
+!**/storage/**/.gitignore
+*.log
+
+# ---- Local databases ----
+*.sqlite
+*.sqlite-journal
+**/database/*.sqlite
+
+# ---- IDE / OS ----
+/.idea
+/.vscode
+/.vs
+/.fleet
+/.nova
+/.zed
+.DS_Store
+Thumbs.db
+**/.phpunit.result.cache
+**/.phpunit.cache
+
+# ---- Disabled nested git dirs of the reference clones (reversible rename) ----
+**/.git_disabled/
+
+# ---- Unrelated file (different project — kept out of this public repo) ----
+/Foreign_Recruit_ATS_Project.xlsx
