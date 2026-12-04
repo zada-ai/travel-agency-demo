@@ -16,7 +16,6 @@
         "laravel/socialite": "^5.33",
         "laravel/tinker": "^2.10.1",
         "pak-pay/pak-pay": "*",
-        "spatie/laravel-activitylog": "^5.1",
         "spatie/laravel-permission": "^8.5",
         "tightenco/ziggy": "^2.0"
     },
@@ -88,6 +87,9 @@
         "optimize-autoloader": true,
         "preferred-install": "dist",
         "sort-packages": true,
+        "platform": {
+            "php": "8.3.37"
+        },
         "allow-plugins": {
             "pestphp/pest-plugin": true,
             "php-http/discovery": true
