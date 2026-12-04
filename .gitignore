@@ -10,7 +10,8 @@
 # ---- Dependencies & build artifacts ----
 **/vendor/
 **/node_modules/
-**/public/build/
+# public/build IS committed on purpose: Hostinger shared hosting has no Node to
+# run `npm run build`. Rebuild locally and commit after any frontend change.
 **/public/hot
 **/public/storage
 **/bootstrap/cache/*.php
