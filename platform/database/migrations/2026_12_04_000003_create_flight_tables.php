@@ -51,7 +51,8 @@ return new class extends Migration
             $table->string('ticket_num', 64)->nullable();
             $table->unsignedInteger('associated_passenger_index')->nullable(); // INF -> ADT
             $table->timestamps();
-            $table->unique(['flight_booking_id', 'passenger_index']);
+            // Explicit short name: the auto-generated one exceeds MySQL's 64-char limit.
+            $table->unique(['flight_booking_id', 'passenger_index'], 'fbp_booking_pax_unique');
         });
 
         Schema::create('flight_booking_segments', function (Blueprint $table) {
